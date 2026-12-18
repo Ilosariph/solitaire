@@ -5,9 +5,9 @@ import { caption, el, keycap, pointer, steps } from './tutorial.js';
 
 const SP = 0, HE = 1, DI = 2, CL = 3;
 const C = (rank, suit) => suit * 13 + rank - 1;
-const CW = 40;
-const CH = 56;
-const GAP = 9;
+const CW = 52;
+const CH = 73;
+const GAP = 11;
 
 function cardEl(board, id) {
   const e = el('div', `card${isRed(id) ? ' red' : ''}`, board);
@@ -76,11 +76,8 @@ export const pages = [
         if (k >= 1) { st.a.cards.push(h7); st.b = { cards: [y], down: k >= 1 ? 0 : 1 }; }
         if (k >= 2) { st.a.cards.push(c6); st.d.cards = []; }
         t.set(st);
-        if (k === 0) { ptr.to(t.card(h7), { press: true }); cap.set('Tap a card: it jumps to the best spot'); }
-        if (k === 1) { ptr.to(t.card(c6), { press: true }); cap.set('Red 7 on black 8'); }
-        if (k === 2) { ptr.hide(); cap.set('Black 6 on red 7'); }
-        if (k === 3) cap.set('Drag works too');
-      });
+        cap.set(['Tap a card: it jumps to the best spot', 'Red 7 on black 8', 'Black 6 on red 7', 'Drag works too'][k]);
+      }, { ptr, tap: k => [null, t.card(h7), t.card(c6), null][k] });
     },
   },
   {
@@ -103,9 +100,7 @@ export const pages = [
           d: { cards: [aS].filter(on) },
           e: { cards: [h3].filter(on) },
         });
-        if (k < script.length) ptr.to(t.card(script[k]), { press: true });
-        else ptr.hide();
-      });
+      }, { ptr, tap: k => (k >= 1 && k <= script.length ? t.card(script[k - 1]) : null) });
     },
   },
   {
@@ -114,7 +109,7 @@ export const pages = [
     scene(stage) {
       const t = miniTable(stage, { s: { c: 0, row: 0, stock: true }, w: { c: 1, row: 0 }, a: { c: 3, row: 1 } }, 4);
       const ptr = pointer(stage);
-      const stock = [C(4, CL), C(11, SP), C(9, HE)];
+      const stock = [C(4, CL), C(9, HE), C(11, SP)];
       const s10 = C(10, SP);
       return steps([0.9, 0.9, 0.9, 1.6], k => {
         const turned = stock.slice(stock.length - Math.min(k, 2));
@@ -123,10 +118,7 @@ export const pages = [
         const st = { s: { cards: left, down: left.length, fan: false }, w: { cards: waste }, a: { cards: [s10] } };
         if (k === 3) { st.w.cards = waste.filter(id => id !== C(9, HE)); st.a.cards = [s10, C(9, HE)]; }
         t.set(st);
-        if (k < 2) ptr.to(t.slot('s'), { press: true });
-        else if (k === 2) ptr.to(t.card(C(9, HE)), { press: true });
-        else ptr.hide();
-      });
+      }, { ptr, tap: k => [null, t.slot('s'), t.slot('s'), t.card(C(9, HE))][k] });
     },
   },
   {
@@ -140,9 +132,7 @@ export const pages = [
         const st = { a: { cards: [] }, b: { cards: [x, y, kH, qS], down: 2 }, d: { cards: [] } };
         if (k >= 1) { st.a.cards = [kH, qS]; st.b = { cards: [x, y], down: k >= 1 ? 1 : 2 }; }
         t.set(st);
-        if (k === 0) ptr.to(t.card(kH), { press: true });
-        else ptr.hide();
-      });
+      }, { ptr, tap: k => (k === 1 ? t.card(kH) : null) });
     },
   },
   {
