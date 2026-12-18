@@ -1,3 +1,5 @@
+import { pages as howtoPages } from './howto.js';
+import { createTutorial } from './tutorial.js';
 import {
   applyMove, bestMove, canAutoFinish, canPlace, deal, draw, finishMove, FOUNDATIONS, hint,
   isRed, isWon, movable, pile, randomSeed, RANKS, rankOf, SUITS, suitOf, TABLEAU,
@@ -505,3 +507,6 @@ function confetti() {
 
 buildBoard();
 if (!restore()) loadFromControls();
+
+// ── How to play ──
+const tutorial = createTutorial({ pages: howtoPages, button: $('#helpBtn') });
